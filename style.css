@@ -1,0 +1,217 @@
+/* GERAL */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    /* Usando Inter: clean, moderna e legível */
+    font-family: "Inter", sans-serif; 
+}
+
+/* Variáveis CSS - TEMA MINIMALISTA E VIBRANTE */
+:root {
+    /* MUDANÇA 1: Vermelho/Rosa claro no fundo do site */
+    --bg-light: #9c414a;       
+    --bg-card: #ffffff;        /* Fundo Branco (para Header e Modal) */
+    --accent-color: #a14458;   /* Rosa Vibrante Padrão */
+    --card-background-color: #722F37; /* NOVA VAR: Fundo dos Cards */
+    --text-dark: #333333;
+    --text-muted: #6a6a6a;
+    --shadow-light: rgba(0, 0, 0, 0.1);
+
+    /* CORES DE DESTAQUE PARA OS TÍTULOS (Agora precisam ser claras para ler no fundo escuro) */
+    --color-one: #a8dadc;    /* Azul claro */
+    --color-two: #ffe5b4;    /* Pêssego claro */
+    --color-three: #ff7f50;  /* Coral */
+    --color-four: #e9c46a;   /* Amarelo suave */
+    --color-five: #f4f4f4;   /* Branco (para o 5º ciclo) */
+}
+
+body {
+    background: var(--bg-light); /* Aplicando o vermelho/rosa claro */
+    color: #a83a47;
+    line-height: 1.6;
+    font-weight: 300; 
+}
+
+/* CABEÇALHO - Clean e com Titulo Impactante */
+header {
+    /* MANTÉM o fundo branco para contraste */
+    text-align: center;
+    padding: 60px 20px 40px; 
+    background:#722F37; 
+    border-bottom: 1px solid #722F37;
+    position: relative; /* ESSENCIAL para a imagem */
+    overflow: hidden; 
+}
+
+header h1 {
+    font-size: 3rem; 
+    margin-bottom: 5px;
+    color: #ffffff;
+    letter-spacing: -0.5px; 
+    font-weight: 700; 
+}
+
+header p {
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+/* Estilo para a imagem no canto superior direito */
+.header-image {
+    position: absolute;
+    top: 10px; 
+    right: 20px; 
+    width: 80px; 
+    height: auto;
+    object-fit: contain;
+    z-index: 10; 
+}
+
+/* LAYOUT GRID */
+.container {
+    padding: 50px 20px; 
+    max-width: 1200px; 
+    margin: auto;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+    gap: 30px; 
+}
+
+/* CARTÕES - Estilo Flutuante e Minimalista */
+.card {
+    /* MUDANÇA 2: Fundo do card agora é o vermelho escuro #722F37 */
+    background: var(--card-background-color); 
+    padding: 30px;
+    border-radius: 16px; 
+    box-shadow: 0 5px 15px var(--shadow-light); 
+    transition: 0.3s ease;
+    cursor: pointer;
+    /* Borda mantém a mesma cor para um visual mais sólido */
+    border: 1px solid var(--card-background-color); 
+}
+
+.card:hover {
+    transform: translateY(-8px); 
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.25); /* Aumenta a sombra no hover */
+    border-color: var(--accent-color); /* Uma borda vibrante no hover! */
+}
+
+/* CORES ALTERNADAS: Títulos (Tudo branco/claro) */
+.card.color-1 h3 { color: #f4f4f4; } 
+.card.color-2 h3 { color: #f4f4f4; }
+.card.color-3 h3 { color: #f4f4f4; }
+.card.color-4 h3 { color: #f4f4f4; }
+.card.color-5 h3 { color: #f4f4f4; } 
+
+.card h3 {
+    font-size: 1.35rem; 
+    margin-bottom: 10px;
+    /* Cor padrão do título (agora branco) */
+    color: #f4f4f4; 
+    line-height: 1.3;
+    font-weight: 700;
+}
+
+.card p {
+    font-size: 0.95rem;
+    /* Cor do parágrafo CLARA */
+    color: #dfdfdf; 
+    font-weight: 300;
+}
+
+/* RODAPÉ */
+footer {
+    text-align: center;
+    padding: 25px;
+    margin-top: 50px;
+    background: #722F37; 
+    color: #ffffff;
+    font-size: 0.8rem;
+    border-top: 1px solid #8d3f48;
+}
+
+/* 🚨 ESTILOS DO MODAL 🚨 */
+.modal {
+    display: none; 
+    position: fixed; 
+    z-index: 1000; 
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto; 
+    background-color: rgba(0, 0, 0, 0.6); 
+    justify-content: center; 
+    align-items: center; 
+    animation: fadeIn 0.4s;
+}
+.modal-content {
+    background-color: var(--card-background-color);
+    /* Cor do texto geral passa a ser CLARA */
+    color: #f4f4f4; 
+    margin: auto; 
+    padding: 50px; 
+    border-radius: 12px;
+    width: 95%; 
+    max-width: 800px; 
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    position: relative;
+    animation: slideIn 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55); 
+}
+
+.modal-content h2 {
+    /* MUDANÇA: Cor do título do modal agora é branca ou um tom claro de destaque */
+    color: #ffffff; /* Ex: Amarelo suave para destaque no fundo escuro */
+    border-bottom: 2px solid #a8a8a8; /* Borda mais clara */
+    padding-bottom: 15px;
+    margin-bottom: 30px;
+    font-size: 2rem; 
+    line-height: 1.3;
+    font-weight: 700;
+}
+
+.modal-content p {
+    line-height: 1.9;
+    white-space: pre-line; 
+    max-height: 70vh; 
+    overflow-y: auto; 
+    font-size: 1rem; 
+    /* Cor do texto da redação agora é clara */
+    color: #dfdfdf; 
+    font-weight: 300;
+}
+
+/* Botão de Fechar */
+.close {
+    /* MUDANÇA: Ícone de fechar agora é branco */
+    color: #f4f4f4;
+    font-size: 35px;
+    line-height: 1;
+    cursor: pointer;
+    position: absolute;
+    top: 15px;
+    right: 30px;
+    transition: 0.3s;
+}
+
+.close:hover,
+.close:focus {
+    /* MUDANÇA: Mantenha a cor de hover, se desejar um destaque */
+    color: var(--accent-color); 
+}
+
+/* Animações */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideIn {
+    from { transform: scale(0.9) translateY(-100px); opacity: 0; }
+    to { transform: scale(1) translateY(0); opacity: 1; }
+}
